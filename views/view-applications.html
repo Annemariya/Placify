@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants - Placify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e6ed;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        header a {
+            background-color: #f1f5f9;
+            color: #64748b;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        header a:hover {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+        
+        #opportunityDetails {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        #opportunityDetails h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        #opportunityDetails p {
+            color: #64748b;
+        }
+        
+        #applicantsTable {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        #applicantsTable thead {
+            background-color: #f8fafc;
+        }
+        
+        #applicantsTable th,
+        #applicantsTable td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        
+        #applicantsTable th {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        #applicantsTable tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        #applicantsTable tbody tr:hover {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Applicants for Opportunity</h1>
+            <a href="/dashboard">Back to Dashboard</a>
+        </header>
+
+        <div id="opportunityDetails">
+            <h2 id="opportunityTitle"></h2>
+            <p id="opportunityDescription"></p>
+        </div>
+
+        <table id="applicantsTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Registration Number</th>
+                    <th>Area of Interest</th>
+                    <th>Applied At</th>
+                </tr>
+            </thead>
+            <tbody id="applicantsList">
+                <!-- Applicants will be dynamically populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Extract opportunity ID from URL
+            const opportunityId = window.location.pathname.split('/').pop();
+
+            // Fetch opportunity details
+            fetch(`/opportunities/${opportunityId}`)
+                .then(response => response.json())
+                .then(data => {
+                    const opportunity = data.opportunities[0];
+                    document.getElementById('opportunityTitle').textContent = opportunity.title;
+                    document.getElementById('opportunityDescription').textContent = opportunity.description;
+                });
+
+            // Fetch applicants
+            fetch(`/applications/opportunity/${opportunityId}`)
+                .then(response => response.json())
+                .then(data => {
+                    const applicantsList = document.getElementById('applicantsList');
+                    
+                    if (data.applications.length === 0) {
+                        applicantsList.innerHTML = '<tr><td colspan="5">No applicants yet</td></tr>';
+                        return;
+                    }
+
+                    data.applications.forEach(applicant => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${applicant.name}</td>
+                            <td>${applicant.email}</td>
+                            <td>${applicant.reg_number || 'N/A'}</td>
+                            <td>${applicant.area_of_interest || 'N/A'}</td>
+                            <td>${new Date(applicant.applied_at).toLocaleString()}</td>
+                        `;
+                        applicantsList.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching applicants:', error);
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Placify: Career and Internship Hub</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+  <!-- Vendor CSS Files -->
+  <!-- Main CSS File -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<style>
+   
+/* Fonts */
+:root {
+    --default-font: "Open Sans",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", Serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --heading-font: "Raleway",  Serif;
+    --nav-font: "Raleway",  Serif;
+  }
+  
+  /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+  :root { 
+    --background-color: #ffffff; /* Background color for the entire website, including individual sections */
+    --default-color: #212529; /* Default color used for the majority of the text content across the entire website */
+    --heading-color: #e7945d; /* Color for headings, subheadings and title throughout the website */
+    --heading6-color: #4887d3;
+    --accent-color: #db563f; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+    --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+    --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  }
+  
+  /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+  :root {
+    --nav-color: #212529;  /* The default color of the main navmenu links */
+    --nav-hover-color: #eb5d1e; /* Applied to main navmenu links when they are hovered over or active */
+    --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
+    --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+    --nav-dropdown-color: #212529; /* Used for navigation links of the dropdown items in the navigation menu. */
+    --nav-dropdown-hover-color: #eb5d1e; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  }
+  
+  /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+  
+  .light-background {
+    --background-color: #fffaf8;
+    --surface-color: #ffffff;
+  }
+  
+  .dark-background {
+    --background-color: #060606;
+    --default-color: #ffffff;
+    --heading-color: #ffffff;
+    --surface-color: #252525;
+    --contrast-color: #ffffff;
+  }
+  
+  /* Smooth scroll */
+  :root {
+    scroll-behavior: smooth;
+  }
+  
+  /*--------------------------------------------------------------
+  # General Styling & Shared Classes
+  --------------------------------------------------------------*/
+  body {
+    color: var(--default-color);
+    background-color: var(--background-color);
+    font-family: var(--default-font);
+  }
+  
+  a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  
+  a:hover {
+    color: color-mix(in srgb, var(--accent-color), transparent 25%);
+    text-decoration: none;
+  }
+  
+  h1 {
+    color: var(--heading-color);
+    font-family: var(--heading-font);
+  }
+  h3{color: var(--heading-color);
+    font-family: var(--heading-font);
+  font-weight: bold;}
+  h2,
+  h4,
+  h5,
+  h6 {
+    color: var(--heading6-color);
+    font-family: var(--heading-font);
+  }
+  /*--------------------------------------------------------------
+  # Global Header
+  --------------------------------------------------------------*/
+  .header {
+    color: var(--default-color);
+    background-color: var(--background-color);
+    padding: 15px 0;
+    transition: all 0.5s;
+    z-index: 997;
+    width:100%;
+    height:50px;
+    box-shadow: 0px 0 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .header .logo {
+    line-height: 1;
+  }
+  
+  .header .logo img {
+    max-height: 36px;
+    margin-right: 8px;
+  }
+  
+  .header .logo h1 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--heading-color);
+  }
+  
+  .header .btn-getstarted,
+  .header .btn-getstarted:focus {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+    font-size: 14px;
+    padding: 8px 25px;
+    margin: 0 0 0 30px;
+    border-radius: 50px;
+    transition: 0.3s;
+  }
+  
+  .header .btn-getstarted:hover,
+  .header .btn-getstarted:focus:hover {
+    color: var(--contrast-color);
+    background: color-mix(in srgb, var(--accent-color), transparent 15%);
+  }
+  
+  @media (max-width: 1200px) {
+    .header .logo {
+      order: 1;
+    }
+  
+    .header .btn-getstarted {
+      order: 2;
+      margin: 0 15px 0 0;
+      padding: 6px 15px;
+    }
+  
+    .header .navmenu {
+      order: 3;
+    }
+  }
+  
+  /*--------------------------------------------------------------
+  # Navigation Menu
+  --------------------------------------------------------------*/
+  /* Navmenu - Desktop */
+  @media (min-width: 1200px) {
+    .navmenu {
+      padding: 0;
+      width: 100%;
+    }
+  
+    .navmenu ul {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+  
+    .navmenu li {
+      position: relative;
+    }
+  
+    .navmenu a,
+    .navmenu a:focus {
+      color: var(--nav-color);
+      padding: 18px 15px;
+      font-size: 16px;
+      font-family: var(--nav-font);
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+  
+    .navmenu a i,
+    .navmenu a:focus i {
+      font-size: 12px;
+      line-height: 0;
+      margin-left: 5px;
+      transition: 0.3s;
+    }
+  
+    .navmenu li:last-child a {
+      padding-right: 0;
+    }
+  
+    .navmenu li:hover>a,
+    .navmenu .active,
+    .navmenu .active:focus {
+      color: var(--nav-hover-color);
+    }
+  }
+  
+  /* Navmenu - Mobile */
+  @media (max-width: 1199px) {
+    .mobile-nav-toggle {
+      color: var(--nav-color);
+      font-size: 28px;
+      line-height: 0;
+      margin-right: 10px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+  
+    .navmenu {
+      padding: 05;
+      z-index: 9997;
+      width:100%;
+      height: 50px;
+    }
+  
+    .navmenu ul {
+      display: none;
+      list-style: none;
+      position: absolute;
+      inset: 60px 20px 20px 20px;
+      padding: 10px 0;
+      margin: 0;
+      border-radius: 6px;
+      background-color: var(--nav-mobile-background-color);
+      border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+      box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+      transition: 0.3s;
+      z-index: 9998;
+      width: 100%;
+    }
+  
+    .navmenu a,
+    .navmenu a:focus {
+      color: var(--nav-dropdown-color);
+      padding: 10px 20px;
+      font-family: var(--nav-font);
+      font-size: 17px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+  
+    .navmenu a i,
+    .navmenu a:focus i {
+      font-size: 12px;
+      line-height: 0;
+      margin-left: 5px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: 0.3s;
+      background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+    }
+  
+    .navmenu a i:hover,
+    .navmenu a:focus i:hover {
+      background-color: var(--accent-color);
+      color: var(--contrast-color);
+    }
+  
+    .navmenu a:hover,
+    .navmenu .active,
+    .navmenu .active:focus {
+      color: var(--nav-dropdown-hover-color);
+    }
+  
+    .navmenu .active i,
+    .navmenu .active:focus i {
+      background-color: var(--accent-color);
+      color: var(--contrast-color);
+      transform: rotate(180deg);
+    }
+  
+    .navmenu .dropdown ul ul {
+      background-color: rgba(33, 37, 41, 0.1);
+    }
+  
+    .navmenu .dropdown>.dropdown-active {
+      display: block;
+      background-color: rgba(33, 37, 41, 0.03);
+    }
+  
+    .mobile-nav-active {
+      overflow: hidden;
+    }
+  
+    .mobile-nav-active .mobile-nav-toggle {
+      color: #fff;
+      position: absolute;
+      font-size: 32px;
+      top: 15px;
+      right: 15px;
+      margin-right: 0;
+      z-index: 9999;
+    }
+  
+    .mobile-nav-active .navmenu {
+      position: fixed;
+      overflow: hidden;
+      inset: 0;
+      background: rgba(33, 37, 41, 0.8);
+      transition: 0.3s;
+    }
+  
+    .mobile-nav-active .navmenu>ul {
+      display: block;
+    }
+  }
+  
+
+  /*--------------------------------------------------------------
+  # Hero Section
+  --------------------------------------------------------------*/
+  .hero {
+    width: 100%;
+    min-height: 70vh;
+    position: relative;
+    padding: 190px 0 60px 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+  }
+  
+  .hero h1 {
+    padding: 300px 0 60px 0;
+    margin: 0;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+  }
+  
+  .hero p {
+    color: color-mix(in srgb, var(--default-color), transparent 30%);
+    margin: 5px 0 30px 0;
+    font-size: 20px;
+    font-weight: 400;
+  }
+  
+  
+  
+  .hero .animated {
+    padding: 370px 0 60px 0;
+    animation: up-down 2s ease-in-out infinite alternate-reverse both;
+  }
+  
+  @media (max-width: 640px) {
+    .hero h1 {
+      font-size: 28px;
+      line-height: 36px;
+    }
+  
+    .hero p {
+      font-size: 18px;
+      line-height: 24px;
+      margin-bottom: 30px;
+    }
+  
+    
+  }
+  
+  @keyframes up-down {
+    0% {
+      transform: translateY(10px);
+    }
+  
+    100% {
+      transform: translateY(-10px);
+    }
+   }
+
+   body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f4efef, #e2ebf1);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .logo {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 200px;
+        }
+        .page-container {
+            width: 80%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 2.5em;
+            margin: 0;
+        }
+        .tagline {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        .description {
+            font-size: 1em;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .auth-container {
+            margin-top: 20px;
+            background: rgba(217, 134, 134, 0.2);
+            padding: 15px;
+            border-radius: 20px;
+            height: 700px;
+            width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .tabs button {
+            background: #1b262c;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .tabs button.active, .tabs button:hover {
+            background: #bbdefb;
+            color: #000;
+        }
+        .form-group {
+            margin: 10px 0;
+            text-align: center;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 60%;
+            padding: 8px;
+            border: none;
+            border-radius: 15px;
+            margin: 0 auto;
+            display: block;
+        }
+        button[type="submit"] {
+            width: 30%;
+            background: #627ab5;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            margin-top: 15px;
+            margin-left: 175px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button[type="submit"]:hover {
+            background: #0f4c75;
+        }
+        .error-message {
+            color: #ffcccc;
+            font-size: 0.9em;
+        }
+</style>
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!--<img src="assets/img/logo.jpg" alt="">-->
+        <!--<h1 class="sitename">PLACIFY</h1>-->
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <h1 class="sitename">PLACIFY</h1>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+   </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="section hero light-background">
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="fade-up">
+            <h1>Welcome to Placify</h1>
+            <p>Placify is a dedicated platform designed exclusively for VJCET to provide students with placement-related updates and industry articles. It serves as a centralized space where students can access information about internship and job opportunities shared by the college. Instead of relying on scattered emails or notices, students can conveniently find all relevant details in one place.</p>
+                <p>In addition to placement updates, Placify features a curated articles section that offers insights into various industries, emerging career trends, and professional experiences. These articles help students stay informed about the job market and gain a deeper understanding of different career paths.</p>
+            <div class="d-flex">
+            
+            <div class="container">
+              <h3>Contact Us</h3>
+                <h6>Email: vjcet@vjcet.org</h6>
+                <h6>Phone number: 0485 1122334</h6>
+            </div>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="200">
+            <img src="/Folder 1.svg" class="img-fluid animated" alt="">
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+  </main>
+
+  <div class="auth-container">
+    <div class="tabs" >
+        <button id="loginTab" class="active" >Login</button>
+        <button id="signupTab">Signup</button>
+    </div>
+    <div id="loginForm" class="form-container">
+        <br></br>
+        <form id="login">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="text" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword" >Password</label>
+                <input size="100" type="password" id="loginPassword" required>
+            </div>
+            <br></br>
+            <button type="submit">Login</button>
+        </form>
+        <p id="loginError" class="error-message"></p>
+    </div>
+    <div id="signupForm" class="form-container" style="display: none;">
+        <br></br>
+        <form id="signup">
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input size="100" type="text" id="signupName" required>
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="signupRegNumber">Registration Number</label>
+                <input type="text" id="signupRegNumber" required>
+            </div>
+            <div class="form-group">
+                <label for="signupAreaOfInterest">Area of Interest</label>
+                <input type="text" id="signupAreaOfInterest" required>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" required>
+            </div>
+            <button type="submit">Signup</button>
+        </form>
+        <p id="signupError" class="error-message"></p>
+    </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      // Tab switching
+      const loginTab = document.getElementById('loginTab');
+      const signupTab = document.getElementById('signupTab');
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      
+      loginTab.addEventListener('click', function() {
+          loginTab.classList.add('active');
+          signupTab.classList.remove('active');
+          loginForm.style.display = 'block';
+          signupForm.style.display = 'none';
+      });
+      
+      signupTab.addEventListener('click', function() {
+          signupTab.classList.add('active');
+          loginTab.classList.remove('active');
+          signupForm.style.display = 'block';
+          loginForm.style.display = 'none';
+      });
+      
+      // Login form submission
+      document.getElementById('login').addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const email = document.getElementById('loginEmail').value;
+          const password = document.getElementById('loginPassword').value;
+          
+          fetch('/login', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ email, password })
+          })
+          .then(response => response.json())
+          .then(data => {
+              if (data.success) {
+                  window.location.href = '/dashboard';
+              } else {
+                  document.getElementById('loginError').textContent = data.error || 'Login failed';
+              }
+          })
+          .catch(error => {
+              document.getElementById('loginError').textContent = 'An error occurred';
+              console.error('Error:', error);
+          });
+      });
+      
+      // Signup form submission
+      document.getElementById('signup').addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const name = document.getElementById('signupName').value;
+          const email = document.getElementById('signupEmail').value;
+          const regNumber = document.getElementById('signupRegNumber').value;
+          const areaOfInterest = document.getElementById('signupAreaOfInterest').value;
+          const password = document.getElementById('signupPassword').value;
+          
+          fetch('/signup', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ name, email, password, regNumber, areaOfInterest })
+          })
+          .then(response => response.json())
+          .then(data => {
+              if (data.success) {
+                  window.location.href = '/dashboard';
+              } else {
+                  document.getElementById('signupError').textContent = data.error || 'Signup failed';
+              }
+          })
+          .catch(error => {
+              document.getElementById('signupError').textContent = 'An error occurred';
+              console.error('Error:', error);
+          });
+      });
+  });
+  </script>
+  
+  <!-- Vendor JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  
+  
+</body>
+
+</html>
